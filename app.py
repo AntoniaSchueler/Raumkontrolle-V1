@@ -156,24 +156,30 @@ def show_logo():
 
 
 def get_connection():
+
+def get_connection():
     (BASE / "data").mkdir(exist_ok=True)
     return sqlite3.connect(DB)
 
 
 def init_database():
     with get_connection() as con:
-        con.execute("""
-            CREATE TABLE IF NOT EXISTS checks (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                room TEXT NOT NULL,
-                check_date TEXT NOT NULL,
-                checked_at TEXT NOT NULL,
-                chair_status TEXT NOT NULL,
-                photo_count INTEGER NOT NULL,
-                UNIQUE(room, check_date)
-            )
-        """)
+        sql = (
+            "CREATE TABLE IF NOT EXISTS checks ("
+            "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+            "room TEXT NOT NULL, "
+            "check_date TEXT NOT NULL, "
+            "checked_at TEXT NOT NULL, "
+            "chair_status TEXT NOT NULL, "
+            "photo_count INTEGER NOT NULL, "
+            "UNIQUE(room, check_date)"
+            ")"
+        )
+        con.execute(sql)
         con.commit()
+
+
+
 
 def today():
     return datetime.now(TZ).date().isoformat()
