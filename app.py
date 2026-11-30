@@ -340,6 +340,7 @@ init_database()
 show_logo()
 
 
+
 if st.session_state.stage == "capture":
 
     st.title("Raumkontrolle")
@@ -371,6 +372,7 @@ if st.session_state.stage == "capture":
         )
 
         st.stop()
+
 
 
     try:
