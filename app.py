@@ -536,16 +536,9 @@ elif st.session_state.stage == "confirm":
 
     room = st.session_state.active_room
 
-    st.markdown(
-        f"""
-        <div class="hinweis">
-            <p style="font-size:22px;">
-                {room} bestätigen
-            </p>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
+    
+st.info(f"{room} bestätigen")
+
 
     confirmed = st.checkbox(
         "Ich bestätige die Raumkontrolle."
