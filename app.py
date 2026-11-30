@@ -153,6 +153,7 @@ def show_logo():
         st.warning("Das Schullogo logo.png wurde nicht gefunden.")
 
 
+
 def get_connection():
     (BASE / "data").mkdir(exist_ok=True)
     return sqlite3.connect(DB)
@@ -160,7 +161,8 @@ def get_connection():
 
 def init_database():
     with get_connection() as con:
-        con.execute("""
+        con.execute(
+            """
             CREATE TABLE IF NOT EXISTS checks (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 room TEXT NOT NULL,
@@ -170,8 +172,10 @@ def init_database():
                 photo_count INTEGER NOT NULL,
                 UNIQUE(room, check_date)
             )
-        """)
+            """
+        )
         con.commit()
+
 
 
 def today():
