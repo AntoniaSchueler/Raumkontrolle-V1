@@ -345,15 +345,9 @@ if st.session_state.stage == "capture":
 
     st.title("Raumkontrolle")
 
-    st.markdown(
-        """
-        <div class="hinweis">
-            <p>Bitte nehmen Sie Fotos entsprechend der
-            Abbildung im Raum auf.</p>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
+   
+    st.info("Bitte nehmen Sie Fotos entsprechend der Abbildung im Raum auf.")
+
 
     missing = check_model_files()
 
