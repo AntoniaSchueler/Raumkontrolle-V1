@@ -185,20 +185,25 @@ def today():
     return datetime.now(TZ).date().isoformat()
 
 
+
 def save_check(room, chair_status, photo_count):
     now = datetime.now(TZ).isoformat(timespec="seconds")
 
+    sql = (
+        "INSERT INTO checks "
+        "(room, check_date, checked_at, chair_status, photo_count) "
+        "VALUES (?, ?, ?, ?, ?) "
+        "ON CONFLICT(room, check_date) DO UPDATE SET "
+        "checked_at=excluded.checked_at, "
+        "chair_status=excluded.chair_status, "
+        "photo_count=excluded.photo_count"
+    )
+
     with get_connection() as con:
-        con.execute("""
-            INSERT INTO checks
-            (room, check_date, checked_at, chair_status, photo_count)
-            VALUES (?, ?, ?, ?, ?)
-            ON CONFLICT(room, check_date)
-            DO UPDATE SET
-                checked_at=excluded.checked_at,
-                chair_status=excluded.chair_status,
-                photo_count=excluded.photo_count
-        """, (room, today(), now, chair_status, photo_count))
+        con.execute(
+            sql,
+            (room, today(), now, chair_status, photo_count)
+        )
         con.commit()
 
 
