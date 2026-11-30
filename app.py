@@ -339,22 +339,28 @@ def reset_app():
 init_database()
 show_logo()
 
+
 if st.session_state.stage == "capture":
 
     st.title("Raumkontrolle")
 
-    st.markdown("""
-    <div class="hinweis">
-        <p>Bitte nehmen Sie Fotos entsprechend der
-        Abbildung im Raum auf.</p>
-    </div>
-    """, unsafe_allow_html=True)
+    st.markdown(
+        """
+        <div class="hinweis">
+            <p>Bitte nehmen Sie Fotos entsprechend der
+            Abbildung im Raum auf.</p>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
     missing = check_model_files()
 
     if missing:
         st.error("Die KI-Modelle wurden nicht gefunden.")
-        st.write("Bitte überprüfen Sie die Dateien in Ihrem GitHub-Repository:")
+        st.write(
+            "Bitte überprüfen Sie die Dateien in Ihrem GitHub-Repository:"
+        )
 
         for item in missing:
             st.code(item)
@@ -363,7 +369,9 @@ if st.session_state.stage == "capture":
             "Die Dateien müssen in den angegebenen Ordnern liegen. "
             "Achten Sie auf die genaue Schreibweise."
         )
+
         st.stop()
+
 
     try:
         room_model, room_labels = load_model(
