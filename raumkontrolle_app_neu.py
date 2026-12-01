@@ -22,10 +22,11 @@ DATABASE = DATA_DIR / "raumkontrolle.db"
 ROOMS = ("Raum 174", "Raum 204")
 
 # Diese Pfade muessen exakt den Dateinamen in GitHub entsprechen.
-ROOM_MODEL_PATH = BASE_DIR / "models" / "room" / "r keras_model.h5"
-ROOM_LABELS_PATH = BASE_DIR / "models" / "room" / "r labels.txt"
-CHAIR_MODEL_PATH = BASE_DIR / "models" / "chairs" / "c keras_model.h5"
-CHAIR_LABELS_PATH = BASE_DIR / "models" / "chairs" / "c labels.txt"
+ROOM_MODEL_PATH = BASE_DIR / "r keras_model.h5"
+ROOM_LABELS_PATH = BASE_DIR / "r labels.txt"
+
+CHAIR_MODEL_PATH = BASE_DIR / "c keras_model.h5"
+CHAIR_LABELS_PATH = BASE_DIR / "c labels.txt"
 
 LOGO_PATH = BASE_DIR / "logo.png"
 
