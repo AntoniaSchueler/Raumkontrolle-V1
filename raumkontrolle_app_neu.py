@@ -9,6 +9,12 @@ import streamlit as st
 from PIL import Image
 import tensorflow as tf
 
+class CompatibleDepthwiseConv2D(tf.keras.layers.DepthwiseConv2D):
+    def __init__(self, *args, **kwargs):
+        kwargs.pop("groups", None)
+        super().__init__(*args, **kwargs)
+
+
 
 # ============================================================
 # 1. KONFIGURATION
