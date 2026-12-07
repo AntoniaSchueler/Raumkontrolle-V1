@@ -318,7 +318,14 @@ def load_model(model_path_string, labels_path_string):
     model_path = Path(model_path_string)
     labels_path = Path(labels_path_string)
 
-    model = tf.keras.models.load_model(str(model_path), compile=False)
+model = tf.keras.models.load_model(
+    str(model_path),
+    compile=False,
+    custom_objects={
+        "DepthwiseConv2D": CompatibleDepthwiseConv2D
+    }
+)
+
     labels = parse_labels(labels_path)
 
     output_shape = model.output_shape
