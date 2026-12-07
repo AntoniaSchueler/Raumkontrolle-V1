@@ -318,22 +318,23 @@ def load_model(model_path_string, labels_path_string):
     model_path = Path(model_path_string)
     labels_path = Path(labels_path_string)
 
-model = tf.keras.models.load_model(
-    str(model_path),
-    compile=False,
-    custom_objects={
-        "DepthwiseConv2D": CompatibleDepthwiseConv2D
-    }
-)
+    model = tf.keras.models.load_model(
+        str(model_path),
+        compile=False,
+        custom_objects={
+            "DepthwiseConv2D": CompatibleDepthwiseConv2D
+        }
+    )
 
     labels = parse_labels(labels_path)
 
     output_shape = model.output_shape
     if isinstance(output_shape, list):
-        raise ValueError("Das Modell besitzt mehrere Ausgaben; erwartet wird eine Klassifikation.")
+        raise ValueError(
+            "Das Modell besitzt mehrere Ausgaben; erwartet wird eine Klassifikation."
+        )
 
     return model, labels
-
 
 def normalise_room(label):
     text = str(label).strip().lower()
