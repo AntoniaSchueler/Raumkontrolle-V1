@@ -25,7 +25,7 @@ TIMEZONE = ZoneInfo("Europe/Berlin")
 DATA_DIR = BASE_DIR / "data"
 DATABASE = DATA_DIR / "raumkontrolle.db"
 
-ROOMS = ("Raum 174", "Raum 204")
+ROOMS = ("Raum 175", "Raum 204")
 
 # Diese Pfade muessen exakt den Dateinamen in GitHub entsprechen.
 ROOM_MODEL_PATH = BASE_DIR / "r keras_model.h5"
@@ -339,8 +339,8 @@ def load_model(model_path_string, labels_path_string):
 def normalise_room(label):
     text = str(label).strip().lower()
 
-    if "174" in text:
-        return "Raum 174"
+    if "175" in text:
+        return "Raum 175"
     if "204" in text:
         return "Raum 204"
 
@@ -529,7 +529,7 @@ def show_capture_page(models):
 
                 if detected_room is None:
                     st.session_state.notice = (
-                        "Der Raum konnte nicht als Raum 174 oder Raum 204 "
+                        "Der Raum konnte nicht als Raum 175 oder Raum 204 "
                         "erkannt werden. Bitte fotografiere erneut."
                     )
 
